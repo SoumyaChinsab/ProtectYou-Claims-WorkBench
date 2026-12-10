@@ -160,10 +160,25 @@ const handleAssignRepairer = async () => {
             Dashboard
           </a>
 
-          <a href="#" className="nav-item">
-            <i className="bi bi-clipboard2-check"></i>
-            Claims
-          </a>
+          <a
+  href="#"
+  className="nav-item"
+  onClick={(e) => {
+    e.preventDefault()
+
+    const claimsSection = document.getElementById('claims-list')
+
+    if (claimsSection) {
+      claimsSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      })
+    }
+  }}
+>
+  <i className="bi bi-clipboard2-check"></i>
+  Claims
+</a>
 
         </nav>
 
@@ -356,13 +371,9 @@ const handleAssignRepairer = async () => {
 )}
           <div className="welcome-section">
             <div>
-              <h4>Good morning, Claims Team</h4>
+              <h4>Hello, Claims Team</h4>
               <p>Here's what's happening with your claims today.</p>
             </div>
-
-            <button className="btn btn-primary">
-              View Claims
-            </button>
           </div>
 
           {/* Summary Cards */}
@@ -412,17 +423,24 @@ const handleAssignRepairer = async () => {
           </div>
 
           {/* Claims Table */}
-          <section className="claims-section">
-            <div className="section-header">
+      <section className="claims-section" id="claims-list">            <div className="section-header">
               <div>
                 <h5>Recent Claims</h5>
                 <p>Overview of recently reported claims</p>
               </div>
 
-              <button className="btn btn-outline-secondary btn-sm">
-                View All
-                <i className="bi bi-arrow-right ms-2"></i>
-              </button>
+              <button
+  className="btn btn-outline-secondary btn-sm"
+  onClick={() => {
+    document.getElementById('claims-list')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+  }}
+>
+  View All
+  <i className="bi bi-arrow-right ms-2"></i>
+</button>
             </div>
 
             <div className="table-responsive">
