@@ -114,8 +114,7 @@ Make sure the following are installed:
 3. Start the backend:
 
    ```bash
-   dotnet run --project Claims.Api
-   ```
+```dotnet run --project backend/Claims.Api   ```
 
 4. Open Swagger:
 
